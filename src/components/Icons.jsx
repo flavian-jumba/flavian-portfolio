@@ -1,0 +1,15 @@
+const base = { width: 16, height: 16, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true }
+
+export const ArrowUpRight = (p) => (<svg {...base} {...p}><path d="M7 17 17 7M8 7h9v9" /></svg>)
+export const ArrowDownRight = (p) => (<svg {...base} {...p}><path d="M7 7l10 10M17 8v9H8" /></svg>)
+export const ArrowLeft = (p) => (<svg {...base} {...p}><path d="M19 12H5M12 19l-7-7 7-7" /></svg>)
+export const ChevronDown = (p) => (<svg {...base} width={14} height={14} {...p}><path d="m6 9 6 6 6-6" /></svg>)
+export const Pin = (p) => (<svg {...base} width={14} height={14} {...p}><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg>)
+export const Mail = (p) => (<svg {...base} {...p}><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-10 6L2 7" /></svg>)
+export const Menu = (p) => (<svg {...base} width={20} height={20} {...p}><path d="M4 7h16M4 12h16M4 17h16" /></svg>)
+export const Close = (p) => (<svg {...base} width={16} height={16} {...p}><path d="M18 6 6 18M6 6l12 12" /></svg>)
+export const Spark = (p) => (<svg {...base} width={14} height={14} {...p}><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8" /></svg>)
+export const Asterisk = (p) => (<svg viewBox="0 0 24 24" width="0.9em" height="0.9em" aria-hidden="true" {...p}><path fill="currentColor" d="M10.6 2h2.8v7.2l6.2-3.6 1.4 2.4L14.8 11.6l6.2 3.6-1.4 2.4-6.2-3.6V21h-2.8v-7.2L4.4 17.4 3 15l6.2-3.4L3 8l1.4-2.4 6.2 3.6z" /></svg>)
+export const LinkedIn = (p) => (<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" {...p}><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v5.46h-4v-4.84c0-1.16-.02-2.65-1.61-2.65-1.62 0-1.86 1.26-1.86 2.56v4.93h-4v-11Z" /></svg>)
+export const GitHub = (p) => (<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" {...p}><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z" /></svg>)
+export const WhatsApp = (p) => (<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" {...p}><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.6 14.2c-.2.7-1.4 1.3-2 1.3-.5.1-1.2.1-1.9-.1a17 17 0 0 1-1.7-.6 13.5 13.5 0 0 1-5.2-4.6c-.4-.5-1.2-1.7-1.2-3.2s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.4.5c-.2.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.5Z" /></svg>)
