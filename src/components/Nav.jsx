@@ -8,6 +8,7 @@ const links = [
   { label: 'Work', to: '/#work' },
   { label: 'Stack', to: '/#stack' },
   { label: 'Experience', to: '/#experience' },
+  { label: 'Ask AI ✦', to: '/#ask' },
 ]
 
 export default function Nav() {

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { profile, hero, heroBadges, badges } from '../data/content'
 import Badge from '../components/Badge'
-import { ArrowDownRight, LinkedIn, Pin } from '../components/Icons'
+import { ArrowDownRight, LinkedIn, Pin, Spark } from '../components/Icons'
 
 const listNames = (ids) => ids.map((id) => badges[id].name).join(', ').replace(/, ([^,]*)$/, ' & $1')
 
@@ -65,6 +65,7 @@ export default function Hero() {
             <div className="hero-ctas">
               <Link to="/#work" className="btn btn-accent">Explore my work <span className="icon-box"><ArrowDownRight /></span></Link>
               <a href={profile.linkedin} target="_blank" rel="noreferrer" className="btn btn-light"><LinkedIn /> Connect on LinkedIn</a>
+              <Link to="/#ask" className="btn btn-light"><Spark /> Ask my AI</Link>
               {profile.cv && <a href={profile.cv} className="btn btn-light" download>Download CV</a>}
             </div>
           </div>
