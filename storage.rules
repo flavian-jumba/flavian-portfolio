@@ -1,0 +1,18 @@
+rules_version = '2';
+
+// Images uploaded from the admin app. Public to read (the website shows them); admin-only to write.
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isAdmin() {
+      return request.auth != null && request.auth.token.email == 'flaviajumba@gmail.com';
+    }
+
+    match /{allPaths=**} {
+      allow read: if true;
+      allow create, update: if isAdmin()
+        && request.resource.size < 10 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+      allow delete: if isAdmin();
+    }
+  }
+}

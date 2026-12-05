@@ -1,0 +1,54 @@
+rules_version = '2';
+
+// Portfolio content. Anyone can read what the website shows; only the admin account can change it.
+// Keep the email in sync with ADMIN_EMAIL in the admin app (src/lib/config.ts) and functions/src/lib/admin.js.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null && request.auth.token.email == 'flaviajumba@gmail.com';
+    }
+
+    // One doc per section of the site: site/profile, site/hero, …
+    match /site/{key} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Visitors only see published projects; drafts are admin-only.
+    match /projects/{slug} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    // Visit analytics. Written only by the trackVisit function (Admin SDK, which
+    // skips these rules); readable only by you. Visitors can't read or write any of it.
+    match /sessions/{sid} {
+      allow read: if isAdmin();
+      allow delete: if isAdmin();
+      match /events/{eid} {
+        allow read, delete: if isAdmin();
+      }
+    }
+    match /visitors/{vid} {
+      allow read, delete: if isAdmin();
+    }
+    match /daily/{day} {
+      allow read: if isAdmin();
+    }
+    // Ask-AI conversations and daily token/cost counters (written by the askAi function).
+    match /conversations/{cid} {
+      allow read, delete: if isAdmin();
+    }
+    match /aiUsage/{day} {
+      allow read: if isAdmin();
+    }
+
+    // Admin app: push tokens and notification settings.
+    match /devices/{id} {
+      allow read, write: if isAdmin();
+    }
+    match /admin/{doc} {
+      allow read, write: if isAdmin();
+    }
+  }
+}

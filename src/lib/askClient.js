@@ -1,9 +1,12 @@
+import { currentSessionId, trackAsk } from './track'
+
 /** Calls /api/ask and streams the answer text into onDelta. Resolves with the full text. */
 export async function streamAsk({ mode, messages, jobDescription, signal, onDelta }) {
+  trackAsk(mode, mode === 'fit' ? jobDescription : messages?.at(-1)?.content)
   const res = await fetch('/api/ask', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ mode, messages, jobDescription }),
+    body: JSON.stringify({ mode, messages, jobDescription, sessionId: currentSessionId() }),
     signal,
   })
   if (!res.ok || !res.body) {

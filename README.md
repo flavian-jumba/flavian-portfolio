@@ -3,7 +3,8 @@
 The personal portfolio of **Jumba Flavian**, a self-taught full stack developer in Nairobi, Kenya.
 It shows the projects I've built, the story behind my skills, and live activity from my GitHub.
 
-Built with **React + Vite**, plus one small serverless function for the AI assistant.
+Built with **React + Vite** and hosted on **Firebase** (Hosting, Cloud Functions, Firestore). Content, the AI
+assistant and visit analytics are managed from the Portfolio Admin app (`../flavian-portfolio-admin`).
 
 ## Run it locally
 
@@ -21,8 +22,13 @@ npm run lint
 
 ## Editing content
 
-Almost everything on the site — text, projects, experience, badges — lives in one file:
-[`src/data/content.js`](src/data/content.js). Search it for `TODO` to find values still to fill in.
+Edit content from your phone with the **Portfolio Admin** app (`../flavian-portfolio-admin`). It saves to
+Firestore, and [`src/lib/remoteContent.js`](src/lib/remoteContent.js) applies those edits over the defaults when a
+visitor opens the site — no redeploy needed. Run `npm run seed` once to copy `content.js` into Firestore.
+
+The defaults — text, projects, experience, badges — live in one file:
+[`src/data/content.js`](src/data/content.js). Search it for `TODO` to find values still to fill in. The site falls
+back to it for anything not in Firestore, or if Firestore can't be reached.
 
 | What | Where |
 | --- | --- |
@@ -38,25 +44,30 @@ evidence-based fit report (gaps included). Answers stream in and link back to pr
 
 How it's built:
 
-- [`api/ask.js`](api/ask.js) — a Vercel serverless function. It holds the OpenRouter key, validates
-  input, rate-limits each visitor (20 requests/hour), caps answer length and streams the reply.
-- [`lib/askPrompt.js`](lib/askPrompt.js) — builds the system prompt from `src/data/content.js`, so the
-  assistant only knows what's on the site and can't invent skills or jobs.
+- [`functions/src/handlers/ask.js`](functions/src/handlers/ask.js) — the `askAi` Cloud Function. It holds the
+  OpenRouter key (Secret Manager), validates input, rate-limits visitors, stops for the day at the budget set in
+  the admin app, streams the reply and logs each conversation with its cost.
+- [`functions/src/lib/askPrompt.js`](functions/src/lib/askPrompt.js) — builds the system prompt from the live
+  content in Firestore (falling back to `src/data/content.js`), so the assistant only knows what's on the site.
 - [`src/sections/AskAI.jsx`](src/sections/AskAI.jsx) — the chat and job-fit UI; answers are rendered by a
   small markdown renderer that never injects raw HTML.
+
+Model, limits, budget, extra instructions and the welcome text are set in the admin app's **AI** tab.
 
 ### Setup
 
 1. Create a key at [openrouter.ai](https://openrouter.ai/keys) and **set a monthly credit limit on it**.
-2. **Local:** copy `.env.example` to `.env.local` and fill in `OPENROUTER_API_KEY`. `npm run dev`
-   runs the function inside the Vite dev server — no Vercel CLI needed.
-3. **Vercel:** add `OPENROUTER_API_KEY` (and optionally `ALLOWED_ORIGINS` with your site URL) under
-   Project → Settings → Environment Variables, then redeploy.
+2. **Production:** `firebase functions:secrets:set OPENROUTER_API_KEY`, then `firebase deploy --only functions`.
+3. **Local:** copy `.env.example` to `.env.local` and fill in `OPENROUTER_API_KEY`. `npm run dev` runs the
+   function handlers inside the Vite dev server.
 
-The default model is `anthropic/claude-haiku-5.5` (about $0.0005 per question); change it with
-`OPENROUTER_MODEL`. Without a key the section still renders and shows "not configured yet".
-The assistant needs Vercel — on Netlify or other static hosts the rest of the site works, but the
-AI section won't.
+## Visit tracking
+
+[`src/lib/track.js`](src/lib/track.js) records page views, time on page, contact clicks and Ask-AI questions
+(no cookies or IP addresses; Do Not Track respected) and posts them straight to the `trackVisitV1` Cloud
+Function ([`functions/src/handlers/track.js`](functions/src/handlers/track.js)). It's a 1st-gen function on
+purpose: Google adds the visitor's country and city to those requests (Hosting rewrites and 2nd-gen functions
+don't). Open the site once with `?notrack=1` in your own browsers so your visits aren't counted.
 
 ## How the GitHub section works
 
@@ -67,8 +78,15 @@ visitor's browser, plus the contribution calendar from
 
 ## Deploying
 
-It's a static single-page app. `vercel.json` (Vercel) and `public/_redirects` (Netlify) send every
-path to `index.html` so links like `/projects/stravifx` work when opened directly.
+```bash
+firebase deploy                    # site + functions + rules
+firebase deploy --only hosting     # just the site
+```
+
+`firebase.json` builds the site, copies `content.js` into the functions (the AI's fallback knowledge), sends
+`/api/*` to the Cloud Functions and every other path to `index.html`, so links like `/projects/stravifx` work
+when opened directly. The site is live at https://flavianportfolio.web.app; connect `jumbaflavian.com` in the
+Firebase console → Hosting → Add custom domain.
 
 ## Credits
 

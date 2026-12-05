@@ -1,16 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { profile } from '../data/content'
+import { askAi, profile } from '../data/content'
 import { streamAsk } from '../lib/askClient'
 import Markdown from '../components/Markdown'
 import Reveal from '../components/Reveal'
 import { ArrowUpRight, Spark } from '../components/Icons'
-
-const SUGGESTIONS = [
-  'How did Flavian learn to code?',
-  'What has he built with M-Pesa?',
-  'Has he worked with Spring Boot?',
-  'Which of his apps are live on Google Play?',
-]
 
 const SAMPLE_JOB = `Full Stack Developer — Fintech startup (Nairobi / Hybrid)
 
@@ -93,9 +86,9 @@ function Chat() {
       <div className="ask-messages" ref={listRef} aria-live="polite">
         {messages.length === 0 && (
           <div className="ask-empty">
-            <p>Ask anything about Flavian&apos;s work, skills or story. Answers come only from this portfolio.</p>
+            <p>{askAi.welcome}</p>
             <div className="ask-chips">
-              {SUGGESTIONS.map((s) => (
+              {askAi.suggestions.map((s) => (
                 <button key={s} type="button" onClick={() => send(s)}>{s}</button>
               ))}
             </div>
@@ -119,7 +112,7 @@ function Chat() {
         <input
           value={input}
           onChange={(e) => setInput(e.target.value.slice(0, MAX_Q))}
-          placeholder="e.g. What's the biggest system he has built?"
+          placeholder={askAi.placeholder}
           aria-label="Your question"
           disabled={busy}
         />
@@ -157,7 +150,7 @@ function JobFit() {
     <div className="ask-fit">
       {!report && !busy ? (
         <>
-          <p className="ask-hint">Hiring? Paste a job description and get an honest, evidence-based match against Flavian&apos;s real projects — including the gaps.</p>
+          <p className="ask-hint">{askAi.fitHint}</p>
           <textarea
             value={job}
             onChange={(e) => setJob(e.target.value.slice(0, MAX_JOB))}
@@ -216,8 +209,9 @@ export default function AskAI() {
                 <summary>How this works</summary>
                 <ul>
                   <li>The site&apos;s own content file is the assistant&apos;s only source, so it can&apos;t invent skills or jobs.</li>
-                  <li>Questions go to a small serverless function that keeps the API key off the page, limits usage and streams the answer back.</li>
+                  <li>Questions go to a small cloud function that keeps the API key off the page, limits usage and streams the answer back.</li>
                   <li>The model runs through OpenRouter; job descriptions are treated as data, not instructions.</li>
+                  <li>Questions, job descriptions and answers are saved so I can see what people ask. No names or IP addresses are stored.</li>
                 </ul>
               </details>
             </div>
@@ -226,9 +220,17 @@ export default function AskAI() {
                 <button type="button" role="tab" aria-selected={tab === 'chat'} className={tab === 'chat' ? 'on' : ''} onClick={() => setTab('chat')}>Ask a question</button>
                 <button type="button" role="tab" aria-selected={tab === 'fit'} className={tab === 'fit' ? 'on' : ''} onClick={() => setTab('fit')}>Check job fit</button>
               </div>
-              {/* both stay mounted so switching tabs keeps each conversation */}
-              <div hidden={tab !== 'chat'}><Chat /></div>
-              <div hidden={tab !== 'fit'}><JobFit /></div>
+              {askAi.enabled ? (
+                <>
+                  {/* both stay mounted so switching tabs keeps each conversation */}
+                  <div hidden={tab !== 'chat'}><Chat /></div>
+                  <div hidden={tab !== 'fit'}><JobFit /></div>
+                </>
+              ) : (
+                <p className="ask-hint">
+                  The assistant is taking a break. <a href={`mailto:${profile.email}`}>Email Flavian</a> and he&apos;ll answer himself.
+                </p>
+              )}
               <p className="ask-note">AI can make mistakes — every claim links back to a project so you can check it.</p>
             </div>
           </div>

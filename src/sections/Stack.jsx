@@ -20,7 +20,7 @@ export default function Stack() {
                 <span>{group.tools.length} tools</span>
               </header>
               <ul>
-                {group.tools.map(([name, note]) => <li key={name}>{name}<span>{note}</span></li>)}
+                {group.tools.map(({ name, note }) => <li key={name}>{name}<span>{note}</span></li>)}
               </ul>
             </Reveal>
           ))}

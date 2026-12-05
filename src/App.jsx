@@ -7,9 +7,15 @@ import Home from './pages/Home'
 import Projects from './pages/Projects'
 import ProjectDetail from './pages/ProjectDetail'
 import NotFound from './pages/NotFound'
+import { trackPageView } from './lib/track'
 
 function ScrollManager() {
   const { pathname, hash } = useLocation()
+  useEffect(() => {
+    // after the page has rendered, so document.title is the new page's
+    const t = setTimeout(() => trackPageView(pathname), 0)
+    return () => clearTimeout(t)
+  }, [pathname])
   useEffect(() => {
     if (hash) {
       const id = hash.slice(1)

@@ -1,9 +1,11 @@
 // ─────────────────────────────────────────────────────────────
-//  All site content lives here. Edit this file to update the site.
+//  Default site content. The admin app (flavian-portfolio-admin) saves edits to
+//  Firestore, and src/lib/remoteContent.js applies them over these defaults when
+//  the page loads. Anything not in Firestore uses the value here.
 //  Anything marked TODO still needs a real value from you.
 // ─────────────────────────────────────────────────────────────
 
-export const profile = {
+export let profile = {
   name: 'Jumba Flavian',
   firstName: 'Flavian',
   role: 'Full Stack Developer',
@@ -21,13 +23,13 @@ export const profile = {
   availability: 'Open for: Laravel, Spring Boot & React projects',
   currently: {
     title: 'Full Stack Developer',
-    org: 'Osen Concepts',
-    place: 'Nairobi, Kenya · Hybrid',
+    org: 'Freelance',
+    place: 'Nairobi, Kenya',
   },
   photoTag: 'Self-taught · Nairobi',
 }
 
-export const hero = {
+export let hero = {
   headline: 'Real problems.',
   headlineMuted: 'Working software.',
   intro:
@@ -35,18 +37,18 @@ export const hero = {
   footnote: 'Nairobi, Kenya · Websites, mobile apps & business systems',
 }
 
-export const stats = [
+export let stats = [
   { value: '3+', label: 'Years building software' },
   { value: '16', label: 'Hubs running on a system I built' },
   { value: '9', label: 'Projects shipped — 3 on Google Play' },
 ]
-export const statsQuote = 'I learned to code online. Now I build software people use every day.'
+export let statsQuote = 'I learned to code online. Now I build software people use every day.'
 
-export const marquee = ['Laravel', 'Spring Boot', 'Filament', 'React', 'Livewire', 'Tailwind', 'React Native']
+export let marquee = ['Laravel', 'Spring Boot', 'Filament', 'React', 'Livewire', 'Tailwind', 'React Native']
 
 // TODO: read this in your own voice — change anything that doesn't sound like you,
 // especially the quote, which is written in first person.
-export const about = {
+export let about = {
   heading: 'Self-taught.',
   headingMuted: 'Built one project at a time.',
   paragraphs: [
@@ -72,7 +74,7 @@ export const about = {
 // galleryType: 'phone' for tall mobile screenshots, 'browser' for desktop screenshots.
 const P = '/images/projects/'
 
-export const projects = [
+export let projects = [
   {
     slug: 'wepower-lanterns-management-system',
     title: 'WePower Lanterns Management System (WLMS)',
@@ -291,16 +293,16 @@ export const projects = [
   },
 ]
 
-export const stack = [
-  { title: 'Backend', tools: [['Laravel', 'PHP framework'], ['PHP', 'Language'], ['Java', 'Language'], ['Spring Boot', 'Java framework'], ['Filament', 'Admin panels'], ['Eloquent ORM', 'Data layer'], ['Blade', 'Templating']] },
-  { title: 'Frontend UI', tools: [['React', 'UI library'], ['Tailwind CSS', 'Styling'], ['Alpine.js', 'Light interactivity'], ['JavaScript', 'Language'], ['HTML5 / CSS', 'Foundations']] },
-  { title: 'Realtime & reactive', tools: [['Livewire', 'Reactive Laravel'], ['Laravel Echo', 'Broadcasting'], ['Pusher', 'WebSockets'], ['Firebase', 'Realtime DB']] },
-  { title: 'Data', tools: [['MySQL', 'Relational database'], ['Redis', 'Cache & queues'], ['Migrations', 'Schema'], ['Query optimisation', 'Performance']] },
-  { title: 'APIs & auth', tools: [['REST APIs', 'API resources'], ['Sanctum', 'Token auth'], ['Passport', 'OAuth2'], ['Policies & gates', 'Authorisation']] },
-  { title: 'DevOps & payments', tools: [['Docker', 'Containers'], ['GitHub Actions', 'CI/CD'], ['Forge / Envoyer', 'Deployment'], ['Stripe / PayPal', 'Payments'], ['M-Pesa', 'Mobile money']] },
+export let stack = [
+  { title: 'Backend', tools: [{ name: 'Laravel', note: 'PHP framework' }, { name: 'PHP', note: 'Language' }, { name: 'Java', note: 'Language' }, { name: 'Spring Boot', note: 'Java framework' }, { name: 'Filament', note: 'Admin panels' }, { name: 'Eloquent ORM', note: 'Data layer' }, { name: 'Blade', note: 'Templating' }] },
+  { title: 'Frontend UI', tools: [{ name: 'React', note: 'UI library' }, { name: 'Tailwind CSS', note: 'Styling' }, { name: 'Alpine.js', note: 'Light interactivity' }, { name: 'JavaScript', note: 'Language' }, { name: 'HTML5 / CSS', note: 'Foundations' }] },
+  { title: 'Realtime & reactive', tools: [{ name: 'Livewire', note: 'Reactive Laravel' }, { name: 'Laravel Echo', note: 'Broadcasting' }, { name: 'Pusher', note: 'WebSockets' }, { name: 'Firebase', note: 'Realtime DB' }] },
+  { title: 'Data', tools: [{ name: 'MySQL', note: 'Relational database' }, { name: 'Redis', note: 'Cache & queues' }, { name: 'Migrations', note: 'Schema' }, { name: 'Query optimisation', note: 'Performance' }] },
+  { title: 'APIs & auth', tools: [{ name: 'REST APIs', note: 'API resources' }, { name: 'Sanctum', note: 'Token auth' }, { name: 'Passport', note: 'OAuth2' }, { name: 'Policies & gates', note: 'Authorisation' }] },
+  { title: 'DevOps & payments', tools: [{ name: 'Docker', note: 'Containers' }, { name: 'GitHub Actions', note: 'CI/CD' }, { name: 'Forge / Envoyer', note: 'Deployment' }, { name: 'Stripe / PayPal', note: 'Payments' }, { name: 'M-Pesa', note: 'Mobile money' }] },
 ]
 
-export const recentBuild = {
+export let recentBuild = {
   eyebrow: 'A recent build',
   heading: 'From spreadsheets',
   headingMuted: 'to one live system.',
@@ -314,9 +316,9 @@ export const recentBuild = {
   slug: 'erp-operations-management-system',
 }
 
-export const experience = [
+export let experience = [
   {
-    period: 'May 2025 — Present',
+    period: 'May 2025 — Nov 2026',
     place: 'Nairobi, Kenya · Hybrid',
     role: 'Full Stack Developer',
     org: 'Osen Concepts',
@@ -355,7 +357,7 @@ export const experience = [
   },
 ]
 
-export const community = {
+export let community = {
   heading: 'I learned for free.',
   headingMuted: 'So I give it back.',
   intro: 'Teaching young people to code, and helping women entrepreneurs grow their businesses.',
@@ -382,7 +384,7 @@ export const community = {
 // Certificate badges shown in the hero and on credential cards.
 // `logo` images live in public/images/badges/. Without a logo, a monogram badge is drawn instead.
 //   fit: 'contain' = logo sits inside the circle with padding, 'cover' = logo fills the circle
-export const badges = {
+export let badges = {
   alx: { name: 'ALX Africa', logo: '/images/badges/alx.png', fit: 'contain', pad: '20%', bg: '#ffffff', ring: '#0b1d4d', mono: 'ALX', fg: '#fff' },
   plp: { name: 'PLP Africa', logo: '/images/badges/plp.png', fit: 'contain', pad: '22%', bg: '#ffffff', ring: '#c2185b', mono: 'PLP', fg: '#fff' },
   fcc: { name: 'freeCodeCamp', logo: '/images/badges/freecodecamp.png', fit: 'cover', bg: '#0a0a23', ring: '#0a0a23', mono: '{ }', fg: '#fff' },
@@ -390,12 +392,12 @@ export const badges = {
   // kind: 'school' = shown as "studied at" rather than "certified by"
   kca: { name: 'KCA University', kind: 'school', logo: '/images/badges/kca.png', fit: 'contain', pad: '16%', bg: '#ffffff', ring: '#0b2a5b', mono: 'KCA', fg: '#fff' },
 }
-export const heroBadges = ['kca', 'alx', 'plp', 'fcc', 'scrimba']
+export let heroBadges = ['kca', 'alx', 'plp', 'fcc', 'scrimba']
 
 // TODO: fill in the exact course names + verify links for freeCodeCamp and Scrimba
-export const credentials = [
+export let credentials = [
   // TODO: add your KCA programme dates and exact course name
-  { badge: 'kca', issuer: 'KCA University', date: 'University', title: 'Information Technology', detail: 'University studies in Information Technology.', url: '' },
+  { badge: 'kca', issuer: 'KCA University', date: 'Ongoing', title: 'Information Technology', detail: 'University studies in Information Technology.', url: '' },
   { badge: 'alx', issuer: 'ALX Africa', date: 'Mar — Nov 2024', title: 'Front End Web Development', detail: 'UI & UX, responsive design, API integration and consumption.', url: '' },
   { badge: 'plp', issuer: 'PLP Africa', date: 'May 2024 — Jan 2025', title: 'Software Engineering', detail: 'Python, web technologies, databases and soft skills, specialising in web development.', url: '' },
   { badge: 'fcc', issuer: 'freeCodeCamp', date: 'Certified', title: 'freeCodeCamp Certification', detail: 'Project-based certification coursework, including Java programming.', url: '' },
@@ -404,15 +406,80 @@ export const credentials = [
   { issuer: 'Strathmore University · CIPIT', date: 'Aug — Oct 2025', title: 'Data Protection Course', detail: 'Kenyan data-protection law and Article 34 of the Constitution in practice.', url: '' },
 ]
 
-export const services = [
+export let services = [
   { title: 'Business systems', text: 'Admin panels, booking systems and ERPs that replace spreadsheets and paperwork. Usually Laravel + Filament, or Spring Boot.' },
   { title: 'Websites & web apps', text: 'Fast, easy-to-use websites and web apps in React or Laravel, connected to the data you already have.' },
   { title: 'Mobile apps & payments', text: 'Android apps people actually download — with sign-in, notifications and M-Pesa or card payments.' },
 ]
 
-export const contact = {
+export let contact = {
   eyebrow: 'Open to meaningful work',
-  heading: 'Got a problem software',
-  headingMuted: 'could fix?',
+  heading: 'You think it',
+  headingMuted: 'I build it!',
   text: "Tell me what's slowing you down. I'll tell you honestly whether software can help — and build it with you if it can.",
 }
+
+// "Ask my AI" — the visitor-facing text. Model, limits and instructions live in the admin
+// app's AI tab (Firestore admin/ai), which also edits this.
+export let askAi = {
+  enabled: true,
+  welcome: "Ask anything about Flavian's work, skills or story. Answers come only from this portfolio.",
+  suggestions: [
+    'How did Flavian learn to code?',
+    'What has he built with M-Pesa?',
+    'Has he worked with Spring Boot?',
+    'Which of his apps are live on Google Play?',
+  ],
+  placeholder: "e.g. What's the biggest system he has built?",
+  fitHint:
+    "Hiring? Paste a job description and get an honest, evidence-based match against Flavian's real projects — including the gaps.",
+}
+
+// ── Live content from Firestore ────────────────────────────────
+// Every export above can be replaced by a Firestore doc of the same name (site/{name}),
+// and `projects` by the published docs in the projects collection. ES module bindings
+// are live, so components that import these names read the new values on their next render.
+
+const defaults = {
+  profile, hero, stats, statsQuote, marquee, about, projects, stack, recentBuild,
+  experience, community, badges, heroBadges, credentials, services, contact, askAi,
+}
+
+export const CONTENT_KEYS = Object.keys(defaults)
+
+const isPlainObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v)
+
+// Objects are merged over the default so a field added here later still has a value;
+// lists and text replace the default outright.
+function pick(key, remote) {
+  const base = defaults[key]
+  if (!(key in remote) || remote[key] == null) return base
+  const value = remote[key]
+  if (isPlainObject(base) && isPlainObject(value)) return { ...base, ...value }
+  if (Array.isArray(base) !== Array.isArray(value) || typeof base !== typeof value) return base
+  return value
+}
+
+/** Applies remote content over the defaults. Call with {} to go back to the defaults. */
+export function applyContent(remote = {}) {
+  profile = pick('profile', remote)
+  hero = pick('hero', remote)
+  stats = pick('stats', remote)
+  statsQuote = pick('statsQuote', remote)
+  marquee = pick('marquee', remote)
+  about = pick('about', remote)
+  projects = pick('projects', remote)
+  stack = pick('stack', remote)
+  recentBuild = pick('recentBuild', remote)
+  experience = pick('experience', remote)
+  community = pick('community', remote)
+  badges = pick('badges', remote)
+  heroBadges = pick('heroBadges', remote).filter((id) => badges[id])
+  credentials = pick('credentials', remote)
+  services = pick('services', remote)
+  contact = pick('contact', remote)
+  askAi = pick('askAi', remote)
+}
+
+/** The built-in defaults, used by the Firestore seed script. */
+export const defaultContent = defaults

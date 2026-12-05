@@ -4,7 +4,7 @@ import reactHooks from 'eslint-plugin-react-hooks'
 import reactRefresh from 'eslint-plugin-react-refresh'
 
 export default [
-  { ignores: ['dist'] },
+  { ignores: ['dist', 'functions/node_modules', 'functions/src/defaultContent.js'] },
   {
     files: ['**/*.{js,jsx}'],
     languageOptions: {
@@ -31,8 +31,8 @@ export default [
     },
   },
   {
-    // server-side code: the Vercel function and the Vite config run in Node
-    files: ['api/**/*.js', 'lib/**/*.js', 'vite.config.js'],
+    // server-side code: the Cloud Functions, scripts and the Vite config run in Node
+    files: ['functions/**/*.js', 'scripts/**/*.{js,mjs}', 'vite.config.js'],
     languageOptions: { globals: { ...globals.node } },
   },
 ]

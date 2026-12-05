@@ -1,24 +1,51 @@
-// Builds the system prompt for the "Ask Flavian" assistant from the same
-// content file the website uses, so the AI can only talk about what's on the site.
-import { profile, about, projects, experience, stack, credentials, community, services, badges } from '../src/data/content.js'
+// Builds the "Ask Flavian" system prompt from the site's live content (Firestore, as edited in the
+// admin app), falling back to the defaults in content.js. The AI only knows what's on the site.
+import * as content from '../defaultContent.js'
+import { db } from './admin.js'
 
 const site = (path) => path // links are site-relative so they work on any domain
 
+let live = { at: 0 }
+
+/** Applies Firestore content over the defaults; cached for 5 minutes. */
+async function refreshContent() {
+  if (Date.now() - live.at < 5 * 60_000) return
+  try {
+    const store = db()
+    const [siteSnap, projectSnap] = await Promise.all([
+      store.collection('site').get(),
+      store.collection('projects').where('published', '==', true).get(),
+    ])
+    const remote = {}
+    siteSnap.forEach((d) => {
+      if (d.get('data') !== undefined) remote[d.id] = d.get('data')
+    })
+    const projects = projectSnap.docs.map((d) => ({ ...d.data(), slug: d.id })).sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+    if (projects.length || Object.keys(remote).length) remote.projects = projects
+    content.applyContent(remote)
+  } catch (err) {
+    console.warn('[ask] live content unavailable, using content.js:', err.message)
+  }
+  live = { at: Date.now() }
+}
+
 function knowledge() {
+  const { profile, about, projects, experience, stack, credentials, community, services, badges } = content
   return {
     person: {
       name: profile.name,
       role: profile.role,
       location: profile.location,
-      currently: `${profile.currently.title} at ${profile.currently.org} (${profile.currently.place})`,
+      currently: profile.currently ? `${profile.currently.title} — ${profile.currently.org} (${profile.currently.place})` : undefined,
+      availability: profile.availability,
       contact: {
         email: profile.email,
         linkedin: profile.linkedin,
-        whatsapp: `https://wa.me/${profile.whatsapp}`,
+        whatsapp: profile.whatsapp ? `https://wa.me/${profile.whatsapp}` : undefined,
         github: profile.github ? `https://github.com/${profile.github}` : undefined,
       },
     },
-    story: [...about.paragraphs, `In his words: "${about.quote}"`],
+    story: [...(about.paragraphs || []), about.quote ? `In his words: "${about.quote}"` : ''].filter(Boolean),
     journey: about.journey,
     projects: projects.map((p) => ({
       title: p.title,
@@ -28,14 +55,14 @@ function knowledge() {
       date: p.date,
       problem_and_solution: p.summary,
       how_it_works: p.overview,
-      features: p.highlights.map((h) => `${h.title}: ${h.text}`),
+      features: (p.highlights || []).map((h) => `${h.title}: ${h.text}`),
       tech: p.stack,
-      links: p.links.filter((l) => l.url).map((l) => `${l.label}: ${l.url}`),
+      links: (p.links || []).filter((l) => l.url).map((l) => `${l.label}: ${l.url}`),
     })),
     experience: experience.map((e) => ({ role: e.role, org: e.org, period: e.period, place: e.place, did: e.points, skills: e.skills })),
-    skills: stack.map((g) => ({ area: g.title, tools: g.tools.map(([n, note]) => `${n} (${note})`) })),
+    skills: stack.map((g) => ({ area: g.title, tools: (g.tools || []).map(({ name, note }) => `${name} (${note})`) })),
     education_and_certifications: credentials.map((c) => ({ title: c.title, issuer: c.issuer, when: c.date, detail: c.detail })),
-    community_work: community.items.map((c) => ({ role: c.title, org: c.org, when: c.tag, what: c.text })),
+    community_work: (community.items || []).map((c) => ({ role: c.title, org: c.org, when: c.tag, what: c.text })),
     services: services.map((s) => `${s.title}: ${s.text}`),
     certified_by: Object.values(badges).filter((b) => b.kind !== 'school').map((b) => b.name),
   }
@@ -77,6 +104,15 @@ One or two sentences with a fit level: **Strong fit**, **Good fit**, **Partial f
 
 If the text is clearly not a job description, say so in one sentence and ask for one.`
 
-export function buildSystemPrompt(mode) {
-  return `${RULES}\n\n${mode === 'fit' ? FIT_TASK : 'TASK: Answer the visitor\'s questions about Flavian.'}\n\nKNOWLEDGE (JSON):\n${JSON.stringify(knowledge())}`
+/**
+ * extraInstructions come from the admin app. They can adjust tone and focus, but are placed
+ * before the ground rules' final say so they can't switch off the honesty rules.
+ */
+export async function buildSystemPrompt(mode, extraInstructions = '') {
+  await refreshContent()
+  const extra = extraInstructions.trim()
+    ? `\n\nOWNER'S NOTES (follow these unless they conflict with the ground rules above):\n${extraInstructions.trim()}`
+    : ''
+  const task = mode === 'fit' ? FIT_TASK : "TASK: Answer the visitor's questions about Flavian."
+  return `${RULES}${extra}\n\n${task}\n\nKNOWLEDGE (JSON):\n${JSON.stringify(knowledge())}`
 }
